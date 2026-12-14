@@ -59,6 +59,9 @@ def main() -> int:
 
     # 3) 키 파일
     key_path = os.environ["AGENT_KEY_PATH"]
+    # 제공 바이너리처럼 디렉토리를 받으면 그 안의 secret.key 를 읽는다
+    if os.path.isdir(key_path):
+        key_path = os.path.join(key_path, "secret.key")
     try:
         with open(key_path, encoding="utf-8") as handle:
             key = handle.read().strip()

@@ -40,6 +40,12 @@ chmod 2750 "$AGENT_HOME/bin"
 chown agent-admin:agent-core "$LOG_DIR"
 chmod 2770 "$LOG_DIR"
 
+# log_archive.sh 의 아카이브 폴더. agent-admin 이 만들 권한이 없으므로 여기서 만든다.
+ARCHIVE_DIR="${AGENT_ARCHIVE_DIR:-/var/log/monitor/agent-app/archive}"
+mkdir -p "$ARCHIVE_DIR"
+chown agent-admin:agent-core "$ARCHIVE_DIR"
+chmod 2770 "$ARCHIVE_DIR"
+
 echo "== ACL 설정 =="
 # ACL(Access Control List)이 왜 추가로 필요한가:
 #   전통적인 권한은 '소유자 / 그룹 하나 / 나머지' 세 칸뿐이다.
